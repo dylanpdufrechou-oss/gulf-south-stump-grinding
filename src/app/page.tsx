@@ -70,14 +70,6 @@ function CheckItem({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ImagePlaceholder({ label }: { label: string }) {
-  return (
-    <div className="aspect-[4/3] rounded-xl border-2 border-dashed border-black/15 bg-black/[0.03] flex items-center justify-center p-6">
-      <p className="text-sm text-ink-500/40 font-medium text-center">{label}</p>
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -145,7 +137,8 @@ export default function Home() {
         <Container>
           <div className="text-center">
             <h2 className="font-display italic -skew-x-[9deg] tracking-wide text-3xl text-ink-500 max-w-3xl mx-auto">
-              <span className="text-brand-500">Trusted</span> by Homeowners &amp; Businesses Across the Northshore
+              <span className="text-brand-500">Trusted</span>{" "}
+              by Homeowners &amp; Businesses Across the Northshore
             </h2>
             <div className="mt-5 flex flex-col items-center gap-1">
               <span className="text-brand-500 text-2xl tracking-widest" aria-hidden>
@@ -218,7 +211,8 @@ export default function Home() {
       <section className="py-20 bg-brand-50">
         <Container>
           <h2 className="font-display italic -skew-x-[9deg] tracking-wide text-3xl text-ink-500">
-            <span className="text-brand-500">Stump Grinding</span> for Homes &amp; Businesses
+            <span className="text-brand-500">Stump Grinding</span>{" "}
+            for Homes &amp; Businesses
           </h2>
           <div className="mt-10 grid lg:grid-cols-2 gap-6">
             <div className="rounded-xl bg-white border border-black/10 p-8">
@@ -253,7 +247,14 @@ export default function Home() {
       {/* Owner-operated */}
       <section className="py-20">
         <Container className="grid lg:grid-cols-2 gap-12 items-center">
-          <ImagePlaceholder label="Owner photo — coming soon" />
+          <Image
+            src="/owner-with-dogs.webp"
+            alt="The owner of Gulf South Stump Grinding with two dogs, standing under cypress trees by a lake"
+            width={1200}
+            height={1500}
+            className="w-full h-auto rounded-xl border border-black/10"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
           <div>
             <h2 className="font-display italic -skew-x-[9deg] tracking-wide text-3xl text-ink-500">
               <span className="text-brand-500">Local.</span> Insured. Owner Operated.
