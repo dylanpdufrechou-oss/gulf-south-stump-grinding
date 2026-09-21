@@ -22,7 +22,7 @@ const values = [
     description: "No pushy sales tactics, no inflated quotes — just a fair price for the work.",
   },
   {
-    title: "Show Up, Show Up On Time",
+    title: "Show Up On Time",
     description: "We know a no-show contractor is the #1 complaint in this industry. We schedule realistically and communicate if anything changes.",
   },
 ];
