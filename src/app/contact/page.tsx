@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+function formatTime(time24: string) {
+  const [hours, minutes] = time24.split(":").map(Number);
+  const period = hours >= 12 ? "PM" : "AM";
+  const hour12 = hours % 12 || 12;
+  return `${hour12}:${String(minutes).padStart(2, "0")} ${period}`;
+}
+
 export default function ContactPage() {
   return (
     <>
@@ -66,7 +73,7 @@ export default function ContactPage() {
               <p className="font-semibold text-ink-500">Hours</p>
               {business.hours.map((h) => (
                 <p key={h.day}>
-                  {h.day}: {h.opens} – {h.closes}
+                  {h.day}: {formatTime(h.opens)} – {formatTime(h.closes)}
                 </p>
               ))}
             </div>
