@@ -30,12 +30,12 @@ export default function ContactPage() {
 
       <PageHero
         title="Get a Free Quote"
-        description="Call, text, or send us your details below — we typically respond the same day."
+        description="Call or text us below for an estimate — we typically respond the same day."
         breadcrumbs={[{ name: "Home", href: "/" }, { name: "Contact" }]}
       />
 
       <section className="py-20">
-        <Container className="grid lg:grid-cols-3 gap-12">
+        <Container className="grid items-start lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2 bg-white rounded-xl border border-black/10 p-6 sm:p-8">
             <h2 className="font-display italic -skew-x-[9deg] tracking-wide text-2xl text-ink-500 mb-6">
               <span className="text-brand-500">Request</span> a Free Quote
@@ -49,8 +49,8 @@ export default function ContactPage() {
                 Fastest Way to a Quote
               </p>
               <p className="mt-2 text-sm text-ink-500/70">
-                Skip the form — text a photo of your stump and we&apos;ll reply with a price,
-                usually the same day.
+                Text a photo of your stump and we&apos;ll reply with a price, usually the
+                same day.
               </p>
               <TextButton variant="solid" className="mt-4 w-full" />
             </div>
