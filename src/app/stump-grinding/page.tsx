@@ -41,7 +41,7 @@ const stumpFaqs = [
   {
     question: "How long does a typical stump grinding job take?",
     answer:
-      "Most single-stump residential jobs take under an hour once we're on site. Multi-stump properties and commercial land-clearing jobs are quoted with a time estimate up front.",
+      "Most single-stump residential jobs take under an hour once we're on site. Multi-stump properties and commercial jobs are quoted with a time estimate up front.",
   },
   {
     question: "Do you grind the roots too, or just the visible stump?",

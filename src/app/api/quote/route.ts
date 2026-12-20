@@ -1,19 +1,21 @@
 import { NextResponse } from "next/server";
+import { createRuntime } from "@/lib/leads/runtime";
+import { handleQuotePost } from "@/lib/leads/submit";
 
-// Phase 1 revenue-protection hotfix. The public estimate form is temporarily
-// disabled, so this route must not accept a lead or forward it to Zapier.
-// Every POST returns 503 — never HTTP 200 { ok: true } — so a cached copy of
-// the old form cannot show a false "Request received!" confirmation.
-// Restore the previous handler by reverting this commit, or roll production
-// back to 002f23fd. See PHASE1_ROLLBACK.md.
-const UNAVAILABLE = {
-  ok: false as const,
-  error: "Online estimate form is temporarily unavailable. Please call or text (985) 224-7888.",
-};
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
-export async function POST() {
-  return NextResponse.json(UNAVAILABLE, {
-    status: 503,
+// Saves the estimate before responding. HTTP 200 is returned only after
+// persistent storage accepts the lead. Notification and Jobber sync can fail
+// without hiding a lead that was already stored.
+// Cache-Control: no-store keeps a cached copy of the old fire-and-forget
+// handler from showing a false "Request received!" confirmation.
+export async function POST(request: Request) {
+  const leadRuntime = await createRuntime();
+  const result = await handleQuotePost(request, leadRuntime);
+  return NextResponse.json(result.body, {
+    status: result.status,
     headers: { "Cache-Control": "no-store" },
   });
 }

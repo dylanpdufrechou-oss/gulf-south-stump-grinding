@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { sendGAEvent } from "@next/third-parties/google";
 import { business, serviceAreas } from "@/lib/site-config";
+import { trackPhoneClick } from "@/lib/tracking";
 
 const laAreas = serviceAreas.filter((a) => a.state === "LA");
 const msAreas = serviceAreas.filter((a) => a.state === "MS");
@@ -32,7 +33,7 @@ export default function Footer() {
           <div className="mt-4 text-sm space-y-1">
             <a
               href={`tel:${business.phoneE164}`}
-              onClick={() => sendGAEvent("event", "phone_click", { link_url: `tel:${business.phoneE164}` })}
+              onClick={trackPhoneClick}
               className="block font-semibold hover:text-brand-300"
             >
               {business.phoneDisplay}
@@ -58,6 +59,8 @@ export default function Footer() {
           </h3>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
             <li><Link href="/stump-grinding" className="hover:text-white">Stump Grinding</Link></li>
+            <li><Link href="/residential" className="hover:text-white">Surface Root Removal</Link></li>
+            <li><Link href="/residential" className="hover:text-white">Small Tree &amp; Shrub Removal</Link></li>
             <li><Link href="/residential" className="hover:text-white">Residential Services</Link></li>
             <li><Link href="/commercial" className="hover:text-white">Commercial Services</Link></li>
             <li><Link href="/gallery" className="hover:text-white">Before &amp; After Gallery</Link></li>

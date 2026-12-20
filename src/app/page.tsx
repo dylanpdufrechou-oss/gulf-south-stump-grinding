@@ -4,6 +4,7 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import Container from "@/components/Container";
 import { CallButton, QuoteButton, TextButton } from "@/components/CtaButtons";
+import { ContactLink } from "@/components/ContactLink";
 import BeforeAfter from "@/components/BeforeAfter";
 import { ShieldCheckIcon, TagIcon, ClockIcon, MapPinIcon } from "@/components/Icons";
 import { business } from "@/lib/site-config";
@@ -43,6 +44,7 @@ const residentialPoints = [
   "Fence-line stumps",
   "Landscaping projects",
   "Surface root removal",
+  "Small tree and shrub removal",
   "Preparing areas for grass, gravel, or landscaping",
 ];
 
@@ -96,15 +98,15 @@ export default function Home() {
             </div>
             <p className="mt-4 text-sm text-white/70">
               Or call{" "}
-              <a href={`tel:${business.phoneE164}`} className="font-semibold text-white hover:text-brand-300">
+              <ContactLink kind="tel" className="font-semibold text-white hover:text-brand-300">
                 {business.phoneDisplay}
-              </a>
+              </ContactLink>
             </p>
             <p className="mt-3 text-xs text-white/50 max-w-md leading-relaxed">
               Fastest way to get a quote: text a photo of your stump to{" "}
-              <a href={`sms:${business.smsE164}`} className="font-semibold text-white/70 hover:text-brand-300">
+              <ContactLink kind="sms" className="font-semibold text-white/70 hover:text-brand-300">
                 {business.phoneDisplay}
-              </a>
+              </ContactLink>
               .
             </p>
           </div>

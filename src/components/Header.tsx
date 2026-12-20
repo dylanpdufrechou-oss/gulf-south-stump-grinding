@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { business } from "@/lib/site-config";
+import { trackPhoneClick } from "@/lib/tracking";
 
 const navLinks = [
   { href: "/stump-grinding", label: "Stump Grinding" },
@@ -20,16 +21,27 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="hidden sm:flex items-center justify-center gap-2 bg-ink-500 text-white text-sm py-1.5 px-4">
-        <span>Locally Owned</span>
-        <span aria-hidden className="text-brand-400">
-          •
-        </span>
-        <span>Fully Insured</span>
-        <span aria-hidden className="text-brand-400">
-          •
-        </span>
-        <span>Free, No-Obligation Quotes</span>
+      <div className="bg-ink-500 text-white text-sm">
+        <div className="hidden sm:flex items-center justify-center gap-2 py-1.5 px-4">
+          <span>Locally Owned</span>
+          <span aria-hidden className="text-brand-400">
+            •
+          </span>
+          <span>Fully Insured</span>
+          <span aria-hidden className="text-brand-400">
+            •
+          </span>
+          <span>Free, No-Obligation Quotes</span>
+        </div>
+        <a
+          data-testid="header-phone"
+          href={`tel:${business.phoneE164}`}
+          onClick={trackPhoneClick}
+          className="sm:hidden flex items-center justify-center gap-2 py-2.5 px-4 font-semibold"
+        >
+          <PhoneIcon />
+          Call {business.phoneDisplay}
+        </a>
       </div>
 
       <div className="bg-white border-b border-black/5 shadow-sm">
@@ -68,8 +80,9 @@ export default function Header() {
 
           <div className="flex items-center gap-3">
             <a
+              data-testid="header-phone-desktop"
               href={`tel:${business.phoneE164}`}
-              onClick={() => sendGAEvent("event", "phone_click", { link_url: `tel:${business.phoneE164}` })}
+              onClick={trackPhoneClick}
               className="hidden sm:inline-flex items-center gap-2 rounded-md bg-ink-500 hover:bg-ink-700 text-white font-semibold px-4 py-2.5 text-sm transition-colors"
             >
               <PhoneIcon />
@@ -108,7 +121,7 @@ export default function Header() {
             ))}
             <a
               href={`tel:${business.phoneE164}`}
-              onClick={() => sendGAEvent("event", "phone_click", { link_url: `tel:${business.phoneE164}` })}
+              onClick={trackPhoneClick}
               className="mt-3 inline-flex items-center justify-center gap-2 rounded-md bg-ink-500 text-white font-semibold px-4 py-3 text-sm"
             >
               <PhoneIcon />

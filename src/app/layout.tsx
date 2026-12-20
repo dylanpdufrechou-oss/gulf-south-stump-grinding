@@ -7,6 +7,7 @@ import { business } from "@/lib/site-config";
 import { JsonLd, localBusinessSchema } from "@/lib/schema";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileContactBar from "@/components/MobileContactBar";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -62,11 +63,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${oswald.variable} ${anton.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans text-ink-500">
+      <body className="min-h-full flex flex-col pb-20 font-sans text-ink-500 sm:pb-0">
         <JsonLd data={localBusinessSchema()} />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <MobileContactBar />
         <GoogleAnalytics gaId={business.googleAnalyticsId} />
 
         {/* Meta Pixel — base install for Meta/Instagram lead ad campaigns. */}
