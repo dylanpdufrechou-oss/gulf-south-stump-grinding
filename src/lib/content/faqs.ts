@@ -32,7 +32,7 @@ export const faqs = [
   {
     question: "Do you work with businesses and property managers?",
     answer:
-      "Yes — we handle commercial properties, HOAs, and multi-stump land-clearing jobs in addition to residential work. See our Commercial Services page for details on scheduling around business hours and multi-property accounts.",
+      "Yes — we handle commercial properties, HOAs, and multi-stump jobs in addition to residential work. See our Commercial Services page for details on scheduling around business hours and multi-property accounts.",
   },
   {
     question: "How soon can you get me a quote?",

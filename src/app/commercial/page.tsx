@@ -18,8 +18,8 @@ const clients = [
     description: "Common areas, entrances, and shared green spaces cleared without disrupting residents.",
   },
   {
-    title: "Land Clearing for Development",
-    description: "Multi-stump lots cleared and ground ahead of construction or site prep.",
+    title: "Stump Grinding for Site Prep",
+    description: "Multi-stump lots ground below grade ahead of construction or landscaping.",
   },
   {
     title: "Retail & Office Properties",
@@ -53,7 +53,7 @@ export default function CommercialPage() {
       <PageHero
         eyebrow="For Businesses & Property Managers"
         title="Commercial Stump Grinding"
-        description="Multi-stump jobs, land clearing, and ongoing property maintenance — scheduled around your operations, quoted for the whole job."
+        description="Multi-stump jobs, small tree and shrub removal, and ongoing property maintenance — scheduled around your operations, quoted for the whole job."
         breadcrumbs={[{ name: "Home", href: "/" }, { name: "Commercial Services" }]}
       />
 

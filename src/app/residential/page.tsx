@@ -29,6 +29,11 @@ const scenarios = [
     title: "Multiple Stumps on One Property",
     description: "Cleaning up several stumps at once — we quote the whole property together, often for less per stump than one-off visits.",
   },
+  {
+    title: "Small Tree & Shrub Removal",
+    description:
+      "Small trees and shrubs can come out with the stump. We grind what's left below grade. Larger tree removal is a job for a tree service — we'll tell you if that's the case.",
+  },
 ];
 
 export default function ResidentialPage() {

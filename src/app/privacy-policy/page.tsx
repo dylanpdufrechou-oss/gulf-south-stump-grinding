@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import { business } from "@/lib/site-config";
+import { ContactLink } from "@/components/ContactLink";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default function PrivacyPolicyPage() {
           <p className="mt-6 text-ink-500/70 leading-relaxed">
             {business.name} (&ldquo;we,&rdquo; &ldquo;us,&rdquo; &ldquo;our&rdquo;) operates{" "}
             <span className="whitespace-nowrap">gulfsouthstumpgrinding.com</span> and provides
-            stump grinding, root removal, and related tree/land services in the Florida Parishes
+            stump grinding, surface root removal, and small tree and shrub removal in the Florida Parishes
             and South Mississippi. This policy explains what information we collect from visitors
             and customers, how we use it, and your choices.
           </p>
@@ -112,9 +113,9 @@ export default function PrivacyPolicyPage() {
             {business.name}
             <br />
             Phone:{" "}
-            <a href={`tel:${business.phoneE164}`} className="text-brand-600 hover:text-brand-700">
+            <ContactLink kind="tel" className="text-brand-600 hover:text-brand-700">
               {business.phoneDisplay}
-            </a>
+            </ContactLink>
             <br />
             Serving St. Tammany, Washington, Tangipahoa, Livingston, Ascension, and St. Helena
             Parishes (LA), and Pearl River, Hancock, Marion, Walthall, and Pike Counties (MS).

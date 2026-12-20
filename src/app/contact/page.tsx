@@ -37,9 +37,13 @@ export default function ContactPage() {
       <section className="py-20">
         <Container className="grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2 bg-white rounded-xl border border-black/10 p-6 sm:p-8">
-            <h2 className="font-display italic -skew-x-[9deg] tracking-wide text-2xl text-ink-500 mb-6">
+            <h2 className="font-display italic -skew-x-[9deg] tracking-wide text-2xl text-ink-500 mb-2">
               <span className="text-brand-500">Request</span> a Free Quote
             </h2>
+            <p className="mb-6 text-sm text-ink-500/70">
+              Stump grinding, surface root removal, and small tree and shrub removal. If the form
+              doesn&apos;t go through, call or text {business.phoneDisplay} — your details stay on the page.
+            </p>
             <QuoteForm />
           </div>
 

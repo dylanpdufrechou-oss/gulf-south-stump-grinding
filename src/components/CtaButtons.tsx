@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { sendGAEvent } from "@next/third-parties/google";
 import { business } from "@/lib/site-config";
+import { trackPhoneClick, trackTextClick } from "@/lib/tracking";
 
 // Defaults to a solid white button since every usage but one sits on a dark
 // (bg-ink-500) section — a black button there is invisible. Override with
@@ -11,7 +12,7 @@ export function CallButton({ className = "" }: { className?: string }) {
   return (
     <a
       href={`tel:${business.phoneE164}`}
-      onClick={() => sendGAEvent("event", "phone_click", { link_url: `tel:${business.phoneE164}` })}
+      onClick={trackPhoneClick}
       className={`inline-flex items-center justify-center gap-2 rounded-md bg-white hover:bg-white/90 text-ink-500 font-semibold px-6 py-3.5 transition-colors ${className}`}
     >
       Call {business.phoneDisplay}
@@ -74,7 +75,7 @@ export function TextButton({
   return (
     <a
       href={`sms:${business.smsE164}`}
-      onClick={() => sendGAEvent("event", "text_click", { link_url: `sms:${business.smsE164}` })}
+      onClick={trackTextClick}
       className={`inline-flex items-center justify-center gap-2 rounded-md font-semibold px-6 py-3.5 transition-colors ${variantClasses} ${className}`}
     >
       {label}
